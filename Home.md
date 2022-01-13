@@ -1,4 +1,4 @@
-# Welcome to scientific computing
+# Welcome to Scientific Computing at UNLV
 
 ## Getting Started
 If you're new to scientific computing or want to learn about our best practices and recommendations, see the corresponding pages under **Getting Started** in the navigation pane; beginners should roughly follow these pages in order.

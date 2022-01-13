@@ -1,0 +1,2 @@
+Found an error, have a suggestion or question?
+Check out our [open](https://github.com/UNLV-SPG/technical-resources/issues) and [closed](https://github.com/UNLV-SPG/technical-resources/issues?q=is%3Aissue+is%3Aclosed) [issues](https://github.com/UNLV-SPG/technical-resources/issues) or submit a [new one](https://github.com/UNLV-SPG/technical-resources/issues/new).

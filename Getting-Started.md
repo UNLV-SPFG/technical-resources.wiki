@@ -9,7 +9,9 @@ For more information, see [GitHub Docs](https://docs.github.com/en) on [Contribu
 3. For those new to the [_Git_](https://git-scm.com/) version-control system, we recommend using [GitHub Desktop](https://desktop.github.com/) (macOS and Windows only) to [_clone_](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) your forked repo to your local PC.
 For more information, see [Installing and configuring GitHub Desktop](https://docs.github.com/en/desktop/installing-and-configuring-github-desktop), our [Cloning](#cloning-a-repository) subsection below, and [GitHub Docs](https://docs.github.com/en) on [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository).
 4. Learn the [GitHub flow](https://docs.github.com/en/get-started/quickstart/github-flow) to see how and why GitHub is used to develop code and online [OpenCourseWare](https://en.wikipedia.org/wiki/OpenCourseWare).
-5. For additional introductory topics, see GitHub's complete [Quickstart](https://docs.github.com/en/get-started/quickstart) guide, including a [Hello World](https://docs.github.com/en/get-started/quickstart/hello-world) exercise to ceate your own repository and commit changes.
+5. For additional introductory topics, see
+   - GitHub's complete [Quickstart](https://docs.github.com/en/get-started/quickstart) guide, including a [Hello World](https://docs.github.com/en/get-started/quickstart/hello-world) exercise to ceate your own repository and commit changes.
+   - [GitHub Learning Lab's](https://lab.github.com/), 8 step, 1 hr [Introduction to GitHub](https://lab.github.com/githubtraining/introduction-to-github).
 
 ### Cloning
 When you [_clone_](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) using Git (e.g., this repo, or your own fork), you create a local, asynchronous copy of a GitHub repo on your PC that you can modify (e.g., add, edit, or remove files).

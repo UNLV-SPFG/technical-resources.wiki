@@ -29,6 +29,12 @@ Whenever new commits (e.g., scripts or other content) are added to this repo (i.
 3. Under the section __Other branches__, select "upstream/master" and click the button at the bottom "Merge __upstream/main__ into __master__".
 4. For more information, or if you run into any issues (e.g., there are "merge conflicts"), see [Merging another branch into your project branch](https://docs.github.com/en/desktop/contributing-and-collaborating-using-github-desktop/syncing-your-branch#merging-another-branch-into-your-project-branch).
 
+## Pull Requests (PRs)
+* See [About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests).
+* See also [Creating a pull request from a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork).
+
+### Reviewing
+* See [Checking out pull requests locally](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/checking-out-pull-requests-locally).
 
 # Miniconda
 We recommend using [__Miniconda__](https://docs.conda.io/en/latest/miniconda.html) (a lightweight version of [Anaconda](https://www.anaconda.com/products/individual)) to manage your Python environments and to install JupyterLab.

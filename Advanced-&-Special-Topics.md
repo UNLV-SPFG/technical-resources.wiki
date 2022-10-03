@@ -14,3 +14,51 @@ For installation, see the [**Miniconda**](https://github.com/UNLV-SPFG/technical
 
 ## [Conda environments](https://docs.conda.io/projects/conda/en/latest/user-guide/concepts/environments.html?highlight=virtual%20environments#virtual-environments)
 By keeping them separate and individually activatable (terminal) or accessible (via kernels in Jupyter), you can tailor conda environments to contain only necessary packages for a particular project and upgrade Python or a package without breaking any working environments for another project.
+
+
+
+# [The NAS Supercomputer Cluster](https://www.nas.nasa.gov/hecc/)
+
+NASA's High End Computing Capability (HECC) Computing Environment encompasses several different supercomputing clusters, including the Pleiades, Aitken, Endeavour, and Electra supercomputers.  Our group has access to the Pleiades supercomputer, so it is helpful to know some of the basic commands used around the system.
+
+Detailed information about the HECC system can be found at the [HECC Website](https://www.nas.nasa.gov/hecc/) or at the [HECC Knowledge Base](https://www.nas.nasa.gov/hecc/support/kb/).  Important information about the basic structure of HECC, the workflow of job submissions, and troubleshooting account details is outlined below.
+
+### System Overview
+
+
+
+### Job Submission and Tracking
+
+HECC Uses the Portable Batch System (PBS) for job submissions. There are several different queues that are used for job submissions.  Which job queue to use, as well as the number of cores/processors to be used for the job, can be specified in the PBS input file.
+
+Jobs are submitted using the `qsub` command and the .pbs file `job_file`:
+
+`qsub <job_file>`
+
+The status of current jobs can be checked using `qstat`, for example:
+
+`qstat -u <username>`
+
+shows all jobs currently running under your username.
+
+### Account Management
+The HECC system has some [Job Accounting Utilities](https://www.nas.nasa.gov/hecc/support/kb/job-accounting-utilities_172.html) that can be used to check how much of your computing resources have been used up.  While connected to the system, use the `acct_ytd` or `acct_query` commands:
+
+```acct_ytd```
+
+```acct_query -b dd/mm/yyyy -e dd/mm/yyyy```
+
+`acct_ytd` lists the year-to-date usage for any GID resources available to you, while `acct_query` lists detailed information about resource usage (how many resources went towareds each queue, for example).  The beginning and end dates to be searched can be specified.
+
+
+Each user has a limit to the amount of data they are able to store on the system, known as a quota.  To check your quota usage on the Pleiades filesystems, use
+
+`quota -v`
+
+The /nobackup filesystems have a different amount of storage available.  To see how much data you are currently using here, use the command
+
+`lfs quota -hu <username> /nobackup/<username>`
+
+replacing `<username>` with your username.
+
+For long-term storage of files, NAS recommends moving your files to the Lou system instead.

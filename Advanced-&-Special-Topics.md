@@ -29,7 +29,18 @@ Detailed information about the HECC system can be found at the [HECC Website](ht
 
 ### Job Submission and Tracking
 
-HECC Uses the Portable Batch System (PBS) for job submissions. There are several different queues that are used for job submissions.  Which job queue to use, as well as the number of cores/processors to be used for the job, can be specified in the PBS input file.
+HECC Uses the Portable Batch System (PBS) for job submissions. There are several different [job queues](https://www.nas.nasa.gov/hecc/support/kb/pbs-job-queue-structure_187.html) that are used for job submissions.  
+
+The major types of queues used on HECC are:
+* **devel** - 1 job, 2 hrs max
+* **debug** - 2 jobs, 2 hrs max
+* **normal** - unlimited jobs, 8 hrs max
+* **long** - unlimited jobs, 5 days max
+* **low** - unlimited jobs, 4 hrs max
+
+To specify which job queue to use, as well as the number of cores/processors to be used for the job, you can add a header in the PBS input file:
+
+`# PBS -q normal`
 
 Jobs are submitted using the `qsub` command and the .pbs file `job_file`:
 

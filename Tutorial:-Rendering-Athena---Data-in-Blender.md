@@ -1,13 +1,13 @@
 # Rendering Athena++ Data in Blender
 ***
 
-This is a tutorial on rendering your Athena++ simulation data in Blender, a 3D modeling program.  The renderings that can be produced from Blender can be very beneficial for use in future presentations, so I encourage you to look into this tutorial if you are interested!
+This is a tutorial on rendering your Athena++ simulation data in [Blender](https://www.blender.org/), a 3D modeling program.  The renderings that can be produced from Blender can be very beneficial for use in future presentations, so I encourage you to look into this tutorial if you are interested!
 
 *This guide was witten using Blender 4.0.  The UI may change between versions.*
 
 ## Part 1: Converting the data to VDB files
 
-On its own, Blender is unable to read the standard outputs produced by Athena++ (`vtk` and `hdf5`).  Blender uses the OpenVDB format `(.vdb)` to represent sparse volumetric objects.
+On its own, Blender is unable to read the standard outputs produced by Athena++ (`vtk` and `hdf5`).  Blender uses the [OpenVDB](https://www.openvdb.org/) format `(.vdb)` to represent sparse volumetric objects.
 
 Conversion to the vdb format requires the `pyopenvdb` module to be installed.  It is tricky to install this, but Blender's python module comes with this pre-installed, so it is possible to have Blender itself do the conversion.
 
@@ -122,21 +122,36 @@ Once the rendering engine is set, click on the **Shading** tab along the top men
 The central two panels will be the most important to us. The top panel shows the 3D layout, but renders objects using their given shaders.  Our data has no shader yet, so it is invisible.  The bottom panel is the Node Editor, which is where we will be constructing our new shader.  Click on the [+ New] button in the middle to add a new shader.
 
 
-Some Nodes will have been created.  First is the Principled Volume Node, which gathers information about the object's volumetric light scattering properties, and passes it to the Material Output Node, allowing it to be rendered.  Right now, it is only using the default values, so it will not look like much.
+Some Nodes will have been created.  First is the [Principled Volume Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/volume_principled.html), which gathers information about the object's volumetric light scattering properties, and passes it to the [Material Output Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/output/material.html), allowing it to be rendered.  Right now, it is only using the default values, so it will not look like much.
 
-To use the data from the VDB object, click on Add > Input > Attribute to create a new Attribute Node.  Set the Name field at the bottom to the name of the data field in the VDB object, i.e. `rho` for density.  Finally, connect the Fac output of the Attribute Node to the Density input of the Principled Volume Node by clicking and dragging.
+To use the data from the VDB object, click on Add > Input > Attribute to create a new [Attribute Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/input/attribute.html).  Set the Name field at the bottom to the name of the data field in the VDB object, i.e. `rho` for density.  Finally, connect the Fac output of the Attribute Node to the Density input of the Principled Volume Node by clicking and dragging.
 
-[PICTURE]
 
-At this point, you should start to see something resembling the shape of your data.  Depending on the lighting, it may be dim; you can adjust the positioning and strength of the light by selecting the Light object and transforming it.  The size of the data units may also be an issue.  If the input data needs to be scaled, you can perform calculations on it by adding Math Nodes (Add > Converters > Math), which can perform most basic operations before connecting to the Volume node.
+![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu8.png)
 
-[PICTURE - RESCALED DISK]
+At this point, you should start to see something resembling the shape of your data.  Depending on the lighting, it may be dim; you can adjust the positioning and strength of the light by selecting the Light object and transforming it.  The size of the data units may also be an issue.  If the input data needs to be scaled, you can perform calculations on it by adding [Math Nodes](https://docs.blender.org/manual/en/latest/render/shader_nodes/converter/math.html) (Add > Converters > Math), which can perform most basic operations before connecting to the Volume node.
+
+
+![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu9.png)
 
 ### Rendering An Image
 
 To render a full image, press F12 or select **Render > Render Image** from the top menu.  Blender (if using the Cycles engine) will start ray-casting from the camera to the objects in its view until it completes its image.  The settings for rendering an image are in the **Scenes > Render** tab on the sidebar.  Under the Rendering menu, I recommend setting a time limit for the render - a fully sampled render can take a very long time, and you may want to limit the render to a few minutes each for test images.
 
+
+![_Image rendered from the example data.  Render time: 5 min._](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_diskrender.png)
+
 The camera itself is an object that can be moced around in the 3D space - you should see it as a pyramid-shaped object above the scene, or in the list of objects on the top-right.  You can view your object from the camera's viewpoint by pressing the Camera button on the right side of the viewport, or **Numpad 0**.  If you want to line up the camera with your current viewing angle, select **View > Align View > Align Active Camera To View** from the drop down menu.  If you select the camera, you can change the camera's properties by going to the Data tab in the sidebar (green camera).
+
+![](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu10.png)
+
+![Top: Moving the camera around in the scene.  Bottom:  Image rendered from the new camera view, with a perspective lens of 35mm.](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_diskrender2.png)
+
+From here, it is up to you how you want to display the data!  Add colors, starry backgrounds, render it from whatever angle you want, there's lots you can do!
+
+[Blender Manual](https://docs.blender.org/manual/en/latest/index.html)
+
+[Shader Nodes](https://docs.blender.org/manual/en/latest/render/shader_nodes/index.html)
 
 ***
 ## Preparing Blender for Use in Clusters
@@ -165,3 +180,4 @@ The `-b` option executes Blender "silently", without opening the GUI.  The `-P` 
 - Adding Color
 - Camera Flythroughs
 - Time Series
+- Other data files?

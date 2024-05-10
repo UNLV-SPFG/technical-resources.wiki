@@ -64,9 +64,11 @@ Some notes:
 
     `grid.transform = vdb.createLinearTransform(voxelSize=scalefactor)`
 
-- Currently, VDB transformations are linear only, and do not seem to support coordinate transformations.  This makes it difficult to work with simulations performed in cylindrical or spherical coordinates. (Potentially solvable by interpolating to a Cartesian grid??? Need to test)
-
 - During the file conversion, opening the Athena files will require enough computer memory to hold all of the data arrays that must be put into the vdb file.  This may be difficult for large simulation files.
+
+### Other Coordinate Systems
+
+At the time of writing, VDB files are currently written in Cartesian coordinates and only support linear transformations.  In order to use data calculated in other coordinate systems, it must first be interpolated onto a Cartesian grid.
 
 ***
 ## Part 2: Rendering the data in Blender
@@ -153,6 +155,30 @@ From here, it is up to you how you want to display the data!  Add colors, starry
 
 [Shader Nodes](https://docs.blender.org/manual/en/latest/render/shader_nodes/index.html)
 
+The example VDB and Blender session shown above are also available for download below:
+
+[test.vdb](https://github.com/UNLV-SPFG/technical-resources/blob/main/examples/test.vdb)
+
+[example.blend](https://github.com/UNLV-SPFG/technical-resources/blob/main/examples/example_vdb.blend)
+
+
+
+***
+## Part 4:  Adding Color
+
+A simple shader as outlined above will only render data in a single color, or in shades of that color (grayscale by default).  To add more color to the scene, we must enlist the use of the [ColorRamp Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/converter/color_ramp.html).
+
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu11.png" width=300>
+
+The ColorRamp Node takes an input from 0 to 1 and returns a color along a gradient.  Just like creating colormaps for plots, the (normalized) density of your data can be used as the input to get a color for each point in the dataset, which can be routed to the Color input of the Principled Volume node.
+
+![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu12.png)
+
+![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_diskrender3.png)
+
+It is recommended to use the Math nodes and the Map Range node to manipulate and normalize the data before feeding it into the ColorRamp node (i.e. normalizing to log(rho), (Sigma-Sigma_0)-1, etc. ).  If one wishes to use the colormaps specific to matplotlib and other plotting softwares, I recommend looking into the following addon, which imports colormaps as a ColorRamp node: (https://github.com/TheJeran/Blender-Colormaps).  Note that using this addon requires installing the related package (`matplotlib`, `colorcet`, etc.) into Blender's local Python.
+
+
 ***
 ## Preparing Blender for Use in Clusters
 
@@ -177,7 +203,6 @@ The `-b` option executes Blender "silently", without opening the GUI.  The `-P` 
 ***
 ## This tutorial is in progress and more will be written in the future!  Parts to be written:
 
-- Adding Color
 - Camera Flythroughs
 - Time Series
 - Other data files?

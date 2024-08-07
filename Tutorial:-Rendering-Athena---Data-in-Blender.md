@@ -78,7 +78,7 @@ Now that the data has been written to the proper file format, it can be opened i
 ![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu0.png)
 
 
-From the main menu (3D viewport), navigate to Add > Volume > Import VDB and select the vdb file to import the Athena data into Blender.
+From the main menu (3D viewport), navigate to **Add > Volume > Import VDB** and select the vdb file to import the Athena data into Blender.
 
 ![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu1.png)
 
@@ -97,7 +97,7 @@ Some shortcuts for movement commands:
 
 While manipulating an object, you can also press `X`, `Y`, or `Z` to limit the transformation to the corresponding axes.
 
-Note:  If you are getting weird triangular artifacts when viewing your data, it is likely due to View Clip, where the Viewer is clipping out objects that are too far away.  Using the View Sidebar > View Tab, you can set the Clip Start and End distances manually.  It may also help to switch the viewer to an Orthographic view (Numpad 5 or View Menu)
+Note:  If you are getting weird triangular artifacts when viewing your data, it is likely due to View Clip, where the Viewer is clipping out objects that are too far away.  Using the **View Sidebar > View Tab**, you can set the Clip Start and End distances manually.  It may also help to switch the viewer to an Orthographic view (Numpad 5 or View Menu)
 
 
 ***
@@ -108,12 +108,10 @@ So far, our data has been loaded properly, but nothing is showing up in the View
 
 In Blender, the lighting properties of an object are known as its Materials or Shaders, and we will add a shader to our data here.  But first, to make sure we can see the lighting effects properly, make sure that Blender is using the correct rendering engine.
 
-In the Sidebar, go to Scene > Render Engine and make sure that the engine is set to Cycles.  By default, Blender uses the EEVEE engine, which is faster and better for real-time graphics, but does not use actual raytracing and will not show volumetrics correctly.  
+In the Sidebar, go to **Scene > Render Engine** and make sure that the engine is set to Cycles.  By default, Blender uses the EEVEE engine, which is faster and better for real-time graphics, but does not use actual raytracing and will not show volumetrics correctly.  
 
 
-<span style="background-color:#CC0000AA"> 
-    IMPORTANT NOTE: The Cycles engine is very computer-intensive, and can easily use up all the resources of smaller computers.  If realtime editing becomes difficult, switch the render engine back to EEVEE and perform changes there, then switch back to Cycles to only when you are ready to produce a final image. 
-</span>  
+***IMPORTANT NOTE: The Cycles engine is very computer-intensive, and can easily use up all the resources of smaller computers.  If realtime editing becomes difficult, switch the render engine back to EEVEE and perform changes there, then switch back to Cycles to only when you are ready to produce a final image.***
 
 ![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu7.png)
 
@@ -178,6 +176,19 @@ The ColorRamp Node takes an input from 0 to 1 and returns a color along a gradie
 
 It is recommended to use the Math nodes and the Map Range node to manipulate and normalize the data before feeding it into the ColorRamp node (i.e. normalizing to log(rho), (Sigma-Sigma_0)-1, etc. ).  If one wishes to use the colormaps specific to matplotlib and other plotting softwares, I recommend looking into the following addon, which imports colormaps as a ColorRamp node: (https://github.com/TheJeran/Blender-Colormaps).  Note that using this addon requires installing the related package (`matplotlib`, `colorcet`, etc.) into Blender's local Python.
 
+***
+## Time Series
+
+For sequentially numbered outputs, Blender can automatically load an entire sequence at once by checking the Sequence box in the VDB Properties tab.  This is useful if you have a sequence of outputs, and you are interested in rendering each of the output files as a time series.  
+
+![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu13.png)
+
+Each VDB file will be loaded as a single frame in the [Timeline](https://docs.blender.org/manual/en/latest/editors/timeline.html), visible at the bottom of the screen.  You can scroll through the Timeline to flip through the different frames and see how they are rendered.  Information about the VDB object's size, shaders, and the like are preserved between frames, as Blender is only swapping out the data contained within the object.
+
+To render a full animation, select **Render > Render Animation** from the top menu or **Ctrl + F12**.  Make sure to use the Timeline to set the start and ending frames, as well as the output format in the Output Tab, before you start rendering!
+
+![Rendering of a 3D Kelvin-Helmholtz simulation.](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_kh3d.gif)
+
 
 ***
 ## Preparing Blender for Use in Clusters
@@ -204,5 +215,4 @@ The `-b` option executes Blender "silently", without opening the GUI.  The `-P` 
 ## This tutorial is in progress and more will be written in the future!  Parts to be written:
 
 - Camera Flythroughs
-- Time Series
 - Other data files?

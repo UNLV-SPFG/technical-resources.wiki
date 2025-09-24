@@ -191,6 +191,62 @@ To render a full animation, select **Render > Render Animation** from the top me
 
 
 ***
+## Writing Custom Shader Nodes
+
+While the graph-based connection style of shader nodes is very useful, it may be difficult to create complex operations.  For cases like these, **custom shader nodes** can be used to create nodes with finer control over the data.
+
+To use custom Shader Nodes, the render engine must be set to Cycles and the Open Shading Language checkbox must be checked.
+
+![](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menuosl.png)
+
+Shader Nodes are small scripts written using [Open Shading Language](https://github.com/AcademySoftwareFoundation/OpenShadingLanguage) (OSL).  The syntax is similar to the style of C or C++, but with a few differences:
+
+- Both the input and output arguments of the shader must be declared at the start of the function, with any outputs denoted with the `output` keyword.  These arguments will become the input and output nodes of the shader.
+- All arguments must have a default value assigned to them.
+
+```cpp
+/*
+Example shader node.  
+This shader node takes in RGB color values and converts them into a grayscale value.
+*/
+shader RGB_to_grayscale (
+    float R = 0.0,                                  // Input variables.
+    float G = 0.0,                                  // Default values must be set.
+    float B = 0.0,                                  //
+    
+    output color C = color(0.0, 0.0, 0.0)           // Output color, note the output keyword.
+)
+
+{
+    float gray = 0.2126*R + 0.7152*G + 0.0722*B;    // Convert RGB to grayscale 
+    C = color(gray,gray,gray);                      // Set value of the output node
+}
+```
+
+(For a full description of the syntax of OSL and Blender-specific variables, see the [Blender page on OSL](https://docs.blender.org/manual/en/latest/render/shader_nodes/osl.html) and the [OSL documentation](https://open-shading-language.readthedocs.io/en/latest/c).)
+
+To create a shader node in Blender, go to the **Scripting** tab and write your function in the main text field.  This will save the function in a text block associated with the Blender file.    Next, return to the Shader Nodes tab and add a Script node (Add > Script > Script).  Select the text file from the drop-down menu to compile the shader. if the compilation succeeds, the Script node should change to have the same input and output nodes that were defined in your function.
+
+(You can also write a shader nodes as external files and load them into Blender.  Shader nodes use the `.osl` extension.)
+
+PICTURES: SHADER NODE IN SCRIPTING TAB, COMPILED NODE WITH CONNECTIONS
+
+![](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_shadercode.png)
+![](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_compilednode.png)
+
+*The shading function written in the Scripting Tab and the corresponding Shader Node compiled in the Shader Tab.*
+
+Once the node is created, you can use it just like any other Shader Node!  This will let you write custom nodes as you wish, giving you finer control over the data or compressing operations which would be cumbersome or impossible with the built-in set of nodes.
+
+![](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_sphereshader.png)
+
+*An example of using a custom shader node to compact the node tree.  Here, the input geometry is converted from Cartesian to Spherical coordinates to create an evenly spaced checkered texture on the surface.*
+
+![](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_shadercomp.png)
+
+*A comparison of the Shader node tree written with and without the custom shader node.*
+
+***
 ## Preparing Blender for Use in Clusters
 
 To use Blender properly on clusters, any required packages should be installed to Blender directly before moving it to a cluster.  Go to the **Scripting** tab and use the Python console or invoke Blender's local Python directly (located in `path/to/blender/4.0/python/bin`) and use the modified installation command below to install packages directly into Blender's `site-packages` folder:

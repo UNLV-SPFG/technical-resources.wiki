@@ -75,12 +75,14 @@ At the time of writing, VDB files are currently written in Cartesian coordinates
 
 Now that the data has been written to the proper file format, it can be opened in Blender properly.  Open up Blender to get started.
 
-![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu0.png)
+<!-- ![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu0.png) -->
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu0.png" width=100%>
 
 
 From the main menu (3D viewport), navigate to **Add > Volume > Import VDB** and select the vdb file to import the Athena data into Blender.
 
-![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu1.png)
+<!-- ![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu1.png) -->
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu1.png" width=100%>
 
 The VDB object should now be loaded into Blender.  It should be positioned so that the origin is at the first grid cell (i,j,k=0), and scaled to the units set during the file conversion (see above). This puts the object off to the side, so you can move it around, rotate, and rescale it to your liking now.
 
@@ -113,11 +115,13 @@ In the Sidebar, go to **Scene > Render Engine** and make sure that the engine is
 
 ***IMPORTANT NOTE: The Cycles engine is very computer-intensive, and can easily use up all the resources of smaller computers.  If realtime editing becomes difficult, switch the render engine back to EEVEE and perform changes there, then switch back to Cycles to only when you are ready to produce a final image.***
 
-![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu7.png)
+<!-- ![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu7.png) -->
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu7.png" width=25%>
 
 Once the rendering engine is set, click on the **Shading** tab along the top menu to access the Shading layout.
 
-![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu6.png)
+<!-- ![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu6.png) -->
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu6.png" width=100%>
 
 The central two panels will be the most important to us. The top panel shows the 3D layout, but renders objects using their given shaders.  Our data has no shader yet, so it is invisible.  The bottom panel is the Node Editor, which is where we will be constructing our new shader.  Click on the [+ New] button in the middle to add a new shader.
 
@@ -127,26 +131,35 @@ Some Nodes will have been created.  First is the [Principled Volume Node](https:
 To use the data from the VDB object, click on Add > Input > Attribute to create a new [Attribute Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/input/attribute.html).  Set the Name field at the bottom to the name of the data field in the VDB object, i.e. `rho` for density.  Finally, connect the Fac output of the Attribute Node to the Density input of the Principled Volume Node by clicking and dragging.
 
 
-![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu8.png)
+<!-- ![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu8.png) -->
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu8.png" width=60%>
 
 At this point, you should start to see something resembling the shape of your data.  Depending on the lighting, it may be dim; you can adjust the positioning and strength of the light by selecting the Light object and transforming it.  The size of the data units may also be an issue.  If the input data needs to be scaled, you can perform calculations on it by adding [Math Nodes](https://docs.blender.org/manual/en/latest/render/shader_nodes/converter/math.html) (Add > Converters > Math), which can perform most basic operations before connecting to the Volume node.
 
 
-![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu9.png)
+<!-- ![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu9.png) -->
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu9.png" width=100%>
 
 ### Rendering An Image
 
 To render a full image, press F12 or select **Render > Render Image** from the top menu.  Blender (if using the Cycles engine) will start ray-casting from the camera to the objects in its view until it completes its image.  The settings for rendering an image are in the **Scenes > Render** tab on the sidebar.  Under the Rendering menu, I recommend setting a time limit for the render - a fully sampled render can take a very long time, and you may want to limit the render to a few minutes each for test images.
 
 
-![_Image rendered from the example data.  Render time: 5 min._](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_diskrender.png)
+<!-- ![_Image rendered from the example data.  Render time: 5 min._](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_diskrender.png) -->
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_diskrender.png" width=100%>
+
+*Image rendered from the example data.  Render time: 5 min.*
 
 The camera itself is an object that can be moced around in the 3D space - you should see it as a pyramid-shaped object above the scene, or in the list of objects on the top-right.  You can view your object from the camera's viewpoint by pressing the Camera button on the right side of the viewport, or **Numpad 0**.  If you want to line up the camera with your current viewing angle, select **View > Align View > Align Active Camera To View** from the drop down menu.  If you select the camera, you can change the camera's properties by going to the Data tab in the sidebar (green camera).
 
-![](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu10.png)
+<!-- ![](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu10.png) -->
 
-![Top: Moving the camera around in the scene.  Bottom:  Image rendered from the new camera view, with a perspective lens of 35mm.](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_diskrender2.png)
+<!-- ![Top: Moving the camera around in the scene.  Bottom:  Image rendered from the new camera view, with a perspective lens of 35mm.](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_diskrender2.png) -->
 
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu10.png" width=100%>
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_diskrender2.png" width=100%>
+
+*Top: Moving the camera around in the scene.  Bottom:  Image rendered from the new camera view, using a perspective lens of 35mm.*
 From here, it is up to you how you want to display the data!  Add colors, starry backgrounds, render it from whatever angle you want, there's lots you can do!
 
 [Blender Manual](https://docs.blender.org/manual/en/latest/index.html)
@@ -166,13 +179,16 @@ The example VDB and Blender session shown above are also available for download 
 
 A simple shader as outlined above will only render data in a single color, or in shades of that color (grayscale by default).  To add more color to the scene, we must enlist the use of the [ColorRamp Node](https://docs.blender.org/manual/en/latest/render/shader_nodes/converter/color_ramp.html).
 
-<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu11.png" width=300>
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu11.png" width=35%>
 
 The ColorRamp Node takes an input from 0 to 1 and returns a color along a gradient.  Just like creating colormaps for plots, the (normalized) density of your data can be used as the input to get a color for each point in the dataset, which can be routed to the Color input of the Principled Volume node.
 
-![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu12.png)
+<!-- ![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu12.png) -->
 
-![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_diskrender3.png)
+<!-- ![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_diskrender3.png) -->
+
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu12.png" width=100%>
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_diskrender3.png" width=100%>
 
 It is recommended to use the Math nodes and the Map Range node to manipulate and normalize the data before feeding it into the ColorRamp node (i.e. normalizing to log(rho), (Sigma-Sigma_0)-1, etc. ).  If one wishes to use the colormaps specific to matplotlib and other plotting softwares, I recommend looking into the following addon, which imports colormaps as a ColorRamp node: (https://github.com/TheJeran/Blender-Colormaps).  Note that using this addon requires installing the related package (`matplotlib`, `colorcet`, etc.) into Blender's local Python.
 
@@ -181,13 +197,17 @@ It is recommended to use the Math nodes and the Map Range node to manipulate and
 
 For sequentially numbered outputs, Blender can automatically load an entire sequence at once by checking the Sequence box in the VDB Properties tab.  This is useful if you have a sequence of outputs, and you are interested in rendering each of the output files as a time series.  
 
-![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu13.png)
+<!-- ![Caption](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu13.png) -->
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_menu13.png" width=40%>
 
 Each VDB file will be loaded as a single frame in the [Timeline](https://docs.blender.org/manual/en/latest/editors/timeline.html), visible at the bottom of the screen.  You can scroll through the Timeline to flip through the different frames and see how they are rendered.  Information about the VDB object's size, shaders, and the like are preserved between frames, as Blender is only swapping out the data contained within the object.
 
 To render a full animation, select **Render > Render Animation** from the top menu or **Ctrl + F12**.  Make sure to use the Timeline to set the start and ending frames, as well as the output format in the Output Tab, before you start rendering!
 
-![Rendering of a 3D Kelvin-Helmholtz simulation.](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_kh3d.gif)
+<!-- ![Rendering of a 3D Kelvin-Helmholtz simulation.](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_kh3d.gif) -->
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_kh3d.gif" width=80%>
+
+*Rendering of a 3D Kelvin-Helmholtz simulation.*
 
 
 ***
@@ -229,10 +249,10 @@ To create a shader node in Blender, go to the **Scripting** tab and write your f
 
 (You can also write a shader nodes as external files and load them into Blender.  Shader nodes use the `.osl` extension.)
 
-PICTURES: SHADER NODE IN SCRIPTING TAB, COMPILED NODE WITH CONNECTIONS
-
-![](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_shadercode.png)
-![](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_compilednode.png)
+<!-- ![](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_shadercode.png) -->
+<!-- ![](https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_compilednode.png) -->
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_shadercode.png" height=400>
+<img src="https://github.com/UNLV-SPFG/technical-resources/blob/main/figures/blender_compilednode.png" height=400>
 
 *The shading function written in the Scripting Tab and the corresponding Shader Node compiled in the Shader Tab.*
 
@@ -268,7 +288,7 @@ The `-b` option executes Blender "silently", without opening the GUI.  The `-P` 
 
 
 ***
-## This tutorial is in progress and more will be written in the future!  Parts to be written:
+**This tutorial is in progress and more will be written in the future!  Parts to be written:**
 
 - Camera Flythroughs
 - Other data files?
